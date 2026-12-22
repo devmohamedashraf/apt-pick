@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Apt Pick</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<div class="win fresh" id="win">
+  <div class="tb" id="tb">
+    <div class="seg" id="modes" role="group" aria-label="View">
+      <button data-mode="update" aria-pressed="true">Updates</button><button data-mode="remove" aria-pressed="false">Uninstall</button>
+    </div>
+    <span class="gap"></span>
+    <button class="ib" id="turn"></button>
+    <button class="ib" id="refresh" aria-label="Check again" title="Check again" data-icon="refresh"></button>
+    <button class="wc" id="min" aria-label="Minimise" data-icon="min"></button>
+    <button class="wc" id="max" aria-label="Maximise" data-icon="max"></button>
+    <button class="wc" id="close" aria-label="Close" data-icon="close"></button>
+  </div>
+  <div class="cols" id="cols">
+    <section class="pan" id="from">
+      <header><h2 id="lt">Available</h2><button class="quiet" id="all">Add all</button>
+        <label class="find" id="findbox" hidden><span data-icon="search"></span><input id="find" placeholder="Search apps" autocomplete="off" spellcheck="false"></label></header>
+      <div class="body" id="left"></div>
+    </section>
+    <div class="bar" id="bar" role="separator" tabindex="0" aria-label="Resize the panels" title="Drag to resize. Double-click to reset"></div>
+    <section class="pan" id="to">
+      <header><h2 id="rt">This update</h2><button class="quiet" id="clear">Clear</button></header>
+      <div class="body" id="right"></div>
+      <div class="foot">
+        <p class="note" id="note" role="status" hidden></p>
+        <p class="sum"><span id="count"></span><span class="num" id="size"></span></p>
+        <button class="pill num" id="go"></button>
+      </div>
+    </section>
+  </div>
+  <div class="drop" id="drop"></div>
+  <div class="veil" id="ask"><div class="box" role="alertdialog" aria-modal="true" aria-labelledby="askt" aria-describedby="askb">
+    <h2 id="askt"></h2><div id="askb"></div>
+    <div class="two"><button class="pill plain" id="no">Cancel</button><button class="pill bad" id="yes">Uninstall</button></div>
+  </div></div>
+</div>
+<div id="edges"></div>
+<script src="icons.js"></script><script src="app.js"></script><script src="layout.js"></script>
+</body></html>

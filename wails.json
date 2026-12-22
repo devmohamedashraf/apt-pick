@@ -1,0 +1,6 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "apt-pick",
+  "outputfilename": "apt-pick-app",
+  "frontend:dir": "frontend"
+}

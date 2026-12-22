@@ -1,0 +1,6 @@
+build/bin/
+frontend/wailsjs/
+
+# Local mockups: they use a wallpaper and app logos that are not ours to share.
+design/
+.claude/

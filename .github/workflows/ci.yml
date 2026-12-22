@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet -tags webkit2_41,desktop,production .
+      - run: go test -tags webkit2_41,desktop,production .
+      - run: go build -tags webkit2_41,desktop,production -o /tmp/apt-pick-app .
+      - run: scripts/e2e.sh ubuntu:24.04
