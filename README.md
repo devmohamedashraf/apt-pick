@@ -48,7 +48,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/run-dark.png">
-  <img alt="Two updates filling up as they download" src="docs/screenshots/run-light.png">
+  <img alt="Two updates downloading, each with a progress ring, and the total on the button" src="docs/screenshots/run-light.png">
 </picture>
 
 ## Install

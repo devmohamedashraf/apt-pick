@@ -1,8 +1,8 @@
 :root{color-scheme:dark;
 --win:light-dark(#eef0f3,#0e0f11);--card:light-dark(#fff,#17181b);--soft:light-dark(#f5f6f8,#222327);
 --ink:light-dark(#14161a,#ececee);--sub:light-dark(#5d6270,#a3a5ac);--hov:light-dark(#14161a0d,#ffffff0f);
---off:light-dark(#14161a2e,#ffffff2b);--acc:#e95420;--acctx:light-dark(#b23a0c,#ff9a73);--fill:light-dark(#fbd0bd,#5a2a18);
---ok:light-dark(#1d7a4a,#6fd39b);--bad:#d1343b;--badtx:light-dark(#a8232a,#ff9c9f);--badfill:light-dark(#f7c9cb,#571f24);--out:cubic-bezier(.23,1,.32,1);--glide:cubic-bezier(.32,.72,0,1)}
+--off:light-dark(#14161a2e,#ffffff2b);--acc:#e95420;--acctx:light-dark(#b23a0c,#ff9a73);
+--ok:light-dark(#1d7a4a,#6fd39b);--bad:#d1343b;--badtx:light-dark(#a8232a,#ff9c9f);--out:cubic-bezier(.23,1,.32,1);--glide:cubic-bezier(.32,.72,0,1)}
 :root.light{color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
@@ -58,13 +58,14 @@ b{font-weight:600}.num{font-variant-numeric:tabular-nums}.gap{flex:1;align-self:
 .body{flex:1;overflow-y:auto;padding:0 6px 6px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
 
 .row{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border-radius:14px;transition:background-color .07s ease}
-.row:hover{background:var(--hov)}
+.row:hover{background:var(--hov)}.row+.row{margin-top:2px}
 .row .mv{transition:background-color .08s ease,color .08s ease,opacity .1s ease}
 .ghost{position:absolute;z-index:1;pointer-events:none;background:var(--soft);will-change:transform}
-/* A row fills left to right while apt works on it, then the fill clears and a tick stays. */
-.run{isolation:isolate;overflow:hidden}
-.run::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:scaleX(var(--p,0));transform-origin:0 0;transition:transform .2s linear,opacity .2s ease .15s}
-.removing .run::before{background:var(--badfill)}.run.fin::before{opacity:0}
+/* While apt works, a ring takes the place of the cross, then turns into the tick. */
+.ring{width:20px;height:20px;stroke-width:3;transform:rotate(-90deg)}.ring circle{stroke:var(--off)}
+.ring circle+circle{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:calc(1 - var(--p,0));transition:stroke-dashoffset .2s linear}
+.removing .ring circle+circle{stroke:var(--bad)}
+.run .mv svg:first-child{opacity:0}.run .mv .ring{opacity:1}.run.fin .mv .ring{opacity:0}
 .ic{width:40px;height:40px;flex:none;display:grid;place-items:center}.ic img{width:100%;height:100%;object-fit:contain;display:block}
 .gl{border-radius:11px;background:var(--soft)}
 .tx{flex:1;display:flex;flex-direction:column}.tx b{font-size:15px}
@@ -74,7 +75,7 @@ b{font-weight:600}.num{font-variant-numeric:tabular-nums}.gap{flex:1;align-self:
 .mv svg{grid-area:1/1;transition:transform .17s var(--glide),opacity .12s ease}.mv svg+svg{opacity:0}
 .row:hover .mv{background:var(--acc);color:#fff}.removing .row:hover .mv{background:var(--bad)}
 #right .mv svg:first-child,.ghost.picked .mv svg:first-child{transform:rotate(45deg)}#right .row:hover .mv{background:var(--off);color:var(--ink)}
-.busy .mv{opacity:0}.busy .fin .mv,.busy #right .fin .mv{opacity:1;background:none;color:var(--ok)}
+.busy #right .mv{background:none}.busy #right .fin .mv{color:var(--ok)}
 .fin .mv svg:first-child{opacity:0}.fin .mv svg+svg{opacity:1}
 .none{height:100%;display:grid;place-content:center;text-align:center;color:var(--sub);padding:0 40px}.none{animation:in .1s ease-out}.none b{color:var(--ink);font-size:15px}
 
@@ -86,7 +87,7 @@ b{font-weight:600}.num{font-variant-numeric:tabular-nums}.gap{flex:1;align-self:
 /* Pressing changes colour only: nothing shrinks. */
 .pill:not(:disabled):active{filter:brightness(.9)}.ib:active,.wc:active,.quiet:active{background:var(--off)}.wc,.quiet{transition:background-color .08s ease,color .08s ease,opacity .1s ease}
 .foot .pill:disabled{background:var(--hov);color:var(--sub)}
-.busy .row{pointer-events:none}.busy .quiet,.busy #refresh{opacity:0;pointer-events:none}.busy .seg{opacity:.5;pointer-events:none}
+.busy .row{pointer-events:none}.busy .quiet{opacity:0;pointer-events:none}.busy .seg,.busy #refresh,.busy #left{opacity:.45;pointer-events:none}.body{transition:opacity .1s ease}
 
 .veil{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#00000080;opacity:0;visibility:hidden;transition:opacity .09s ease-out,visibility 0s .09s}
 .veil.open{opacity:1;visibility:visible;transition:opacity .14s ease-out}

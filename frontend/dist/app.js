@@ -56,7 +56,7 @@ function row(i) {
   el.title = i.packages.join(', ')
   const icon = i.icon ? `<span class="ic"><img src="${esc(i.icon)}" alt="" draggable="false" decoding="sync"></span>`
     : `<span class="ic gl">${svg(glyphs[i.id.split(':')[1]] || 'pack')}</span>`
-  el.innerHTML = `${icon}<span class="tx"><b class="cut">${esc(i.name)}</b><span class="sub num cut">${sub(i)}</span></span><span class="end num">${size(i.bytes)}</span><span class="mv">${svg('add')}${svg('tick')}</span>`
+  el.innerHTML = `${icon}<span class="tx"><b class="cut">${esc(i.name)}</b><span class="sub num cut">${sub(i)}</span></span><span class="end num">${size(i.bytes)}</span><span class="mv">${svg('add')}${svg('tick')}<svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1"/></svg></span>`
   nodes.set(i.id, { key, el })
   return el
 }
@@ -273,6 +273,7 @@ async function start() {
   if (mode === 'remove') { sync(); if (!await ask(list, p.extra)) return }
   phase = 'busy'; note = null; running = list
   ;[...moving.keys()].forEach(settle)
+  parts.clear()
   list.forEach(i => nodes.get(i.id)?.el.classList.add('run'))
   sync()
   try {
@@ -298,11 +299,14 @@ async function finish() {
   await load()
 }
 
+const parts = new Map() // row id -> how far along it is, 0 to 1
+
 function fill(item, part, text, fin) {
+  parts.set(item.id, part)
   const r = rows().find(r => r.dataset.id === item.id)
   if (!r) return
   r.style.setProperty('--p', part)
-  r.querySelector('.end').textContent = text
+  if (text) r.querySelector('.end').textContent = text
   r.classList.toggle('fin', !!fin)
 }
 
@@ -312,10 +316,14 @@ rt.EventsOn('progress', p => {
   const list = running.filter(i => p.id ? i.id === p.id : i.kind === 'apt')
   for (const i of list) {
     if (p.done) fill(i, 1, up ? 'Updated' : 'Removed', true)
-    else if (p.phase === 'download') fill(i, p.percent / 100 * .7, Math.round(p.percent) + '%')
+    else if (p.phase === 'download') fill(i, p.percent / 100 * .7)
     else if (p.phase === 'install') fill(i, .7 + p.percent / 100 * .3, 'Installing')
     else fill(i, p.percent / 100, 'Removing')
   }
+  const all = running.reduce((n, i) => n + (parts.get(i.id) || 0), 0) / running.length
+  $('go').textContent = `${up ? 'Updating' : 'Uninstalling'}… ${Math.round(all * 100)}%`
+  const total = planBytes || running.reduce((n, i) => n + i.bytes, 0)
+  if (up) $('size').textContent = p.phase === 'download' && total ? `${size(total * p.percent / 100)} of ${size(total)}` : ''
 })
 
 $('modes').addEventListener('click', e => {
